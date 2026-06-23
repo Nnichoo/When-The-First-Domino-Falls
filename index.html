@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17324d" />
+  <title>The Domino Effect: Two Futures for the Pacific</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="page-frame">
+    <header class="story-top">
+      <div class="mini-bar">
+        <span>Pacific Dataviz Challenge · Interactive data story concept</span>
+        <span>HTML · CSS · Vanilla JS · Chart.js</span>
+      </div>
+
+      <nav class="story-tabs" aria-label="Story chapters">
+        <button class="tab-button active" data-chapter="opening">The Domino Effect</button>
+        <button class="tab-button" data-chapter="push">The First Push</button>
+        <button class="tab-button" data-chapter="shock">Disaster Shock</button>
+        <button class="tab-button" data-chapter="shore">The Empty Shore</button>
+        <button class="tab-button" data-chapter="clinic">The Fragile Clinic</button>
+        <button class="tab-button" data-chapter="future">Reflecting on Two Futures</button>
+      </nav>
+
+      <section class="control-strip" aria-label="Interactive filters">
+        <label>
+          Country lens
+          <select id="countrySelect"></select>
+        </label>
+        <label>
+          Start year
+          <select id="startYear"></select>
+        </label>
+        <label>
+          End year
+          <select id="endYear"></select>
+        </label>
+        <button id="resetFilters" type="button">Reset</button>
+        <p id="filterSummary">Loading data lens...</p>
+      </section>
+    </header>
+
+    <main class="story-stage">
+      <section class="chapter active" id="opening" aria-labelledby="opening-title">
+        <div class="chapter-title opening-banner">
+          <div class="chapter-title-inner">
+            <span class="eyebrow">A visual story about linked climate pressures</span>
+            <h1 id="opening-title">The Domino Effect</h1>
+            <p>Two futures for the Pacific</p>
+          </div>
+        </div>
+
+        <div class="cover-art" aria-label="Two possible Pacific futures illustration">
+          <div class="cover-side stable-world">
+            <span class="world-label">A chain still standing</span>
+            <div class="sun"></div>
+            <div class="island"></div>
+            <div class="domino-line calm">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="cover-side fragile-world">
+            <span class="world-label">A chain already falling</span>
+            <div class="storm-cloud"></div>
+            <div class="waves"></div>
+            <div class="domino-line falling">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="split-line"></div>
+        </div>
+
+        <article class="intro-copy story-card intro-surface">
+          <span class="section-kicker">Opening narrative</span>
+          <h2>One small push. One chain reaction. Two possible endings.</h2>
+          <p>
+            Imagine two rows of dominoes standing side by side. The first row stands firm: communities are prepared,
+            tourism keeps moving, and health systems remain strong enough to protect people. The second row looks almost
+            the same at first, but it stands on a shaking table.
+          </p>
+          <p>
+            The first push comes quietly: rising land and sea temperatures. Then disasters become more costly, tourism becomes
+            more fragile, and public-health systems face heavier pressure. This data story follows that chain across Pacific island countries.
+          </p>
+          <div class="caution-box">
+            <strong>Important reading note</strong>
+            <span>This dashboard explores patterns and temporal signals, not direct causality. Tuberculosis is used as a health-vulnerability indicator, not as proof that climate change directly causes TB.</span>
+          </div>
+        </article>
+
+        <section class="character-grid" aria-label="Two futures introduction">
+          <div class="character-card stable-card story-card">
+            <div class="mini-domino upright"></div>
+            <div>
+              <span class="section-kicker">Future one</span>
+              <h3>The Stable Chain</h3>
+            </div>
+            <dl>
+              <div><dt>Climate</dt><dd>Lower pressure years</dd></div>
+              <div><dt>Economy</dt><dd>More room to recover</dd></div>
+              <div><dt>Tourism</dt><dd>Confidence remains stronger</dd></div>
+              <div><dt>Health</dt><dd>Services can keep detecting disease</dd></div>
+            </dl>
+          </div>
+          <div class="character-card fragile-card story-card">
+            <div class="mini-domino tilted"></div>
+            <div>
+              <span class="section-kicker">Future two</span>
+              <h3>The Falling Chain</h3>
+            </div>
+            <dl>
+              <div><dt>Climate</dt><dd>Warming land and sea</dd></div>
+              <div><dt>Disaster</dt><dd>Higher economic losses</dd></div>
+              <div><dt>Tourism</dt><dd>Arrivals become unstable</dd></div>
+              <div><dt>Health</dt><dd>Vulnerability becomes harder to manage</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="pacific-lens">
+          <div class="map-card story-card">
+            <div class="card-header">
+              <span class="section-kicker">Pacific lens</span>
+              <h3>Nine countries with overlapping data</h3>
+            </div>
+            <div class="map-ocean pacific-map-real" role="img" aria-label="Pacific map showing nine countries with overlapping data">
+              <svg class="pacific-svg" viewBox="0 0 1000 580" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="oceanGrad" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#dff3f5"/>
+                    <stop offset="52%" stop-color="#b7dde1"/>
+                    <stop offset="100%" stop-color="#97c5cc"/>
+                  </linearGradient>
+                  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#17324d" flood-opacity="0.10"/>
+                  </filter>
+                </defs>
+
+                <rect width="1000" height="580" fill="url(#oceanGrad)"/>
+
+                <g class="graticule">
+                  <line x1="120" y1="0" x2="120" y2="580"/>
+                  <line x1="260" y1="0" x2="260" y2="580"/>
+                  <line x1="400" y1="0" x2="400" y2="580"/>
+                  <line x1="540" y1="0" x2="540" y2="580"/>
+                  <line x1="680" y1="0" x2="680" y2="580"/>
+                  <line x1="820" y1="0" x2="820" y2="580"/>
+                  <line x1="0" y1="110" x2="1000" y2="110"/>
+                  <line x1="0" y1="230" x2="1000" y2="230"/>
+                  <line x1="0" y1="350" x2="1000" y2="350"/>
+                  <line x1="0" y1="470" x2="1000" y2="470"/>
+                </g>
+
+                <g class="landmass" filter="url(#softShadow)">
+                  <path d="M0,100 L140,150 L220,250 L180,340 L245,420 L210,580 L0,580 Z"/>
+                  <path d="M78,410 L160,385 L230,425 L206,505 L122,540 L62,493 Z"/>
+                  <path d="M185,213 L248,184 L306,199 L316,234 L266,256 L212,246 Z"/>
+                  <path d="M330,510 L370,492 L398,520 L382,556 L345,552 Z"/>
+                  <path d="M964,0 L1000,0 L1000,580 L928,580 L910,525 L930,450 L888,375 L905,290 L875,206 L902,114 L944,55 Z"/>
+                </g>
+
+                <g class="region-labels">
+                  <text x="310" y="140">Melanesia</text>
+                  <text x="470" y="86">Micronesia</text>
+                  <text x="685" y="195">Polynesia</text>
+                </g>
+
+                <g class="country-marker png">
+                  <circle cx="250" cy="255" r="8"/>
+                  <line x1="250" y1="255" x2="285" y2="228"/>
+                  <rect x="285" y="208" width="130" height="36" rx="18"/>
+                  <text x="350" y="231">Papua New Guinea</text>
+                </g>
+
+                <g class="country-marker mi">
+                  <circle cx="400" cy="160" r="8"/>
+                  <line x1="400" y1="160" x2="430" y2="132"/>
+                  <rect x="430" y="112" width="124" height="36" rx="18"/>
+                  <text x="492" y="135">Marshall Is.</text>
+                </g>
+
+                <g class="country-marker kiribati">
+                  <circle cx="520" cy="185" r="8"/>
+                  <line x1="520" y1="185" x2="548" y2="158"/>
+                  <rect x="548" y="138" width="90" height="36" rx="18"/>
+                  <text x="593" y="161">Kiribati</text>
+                </g>
+
+                <g class="country-marker vanuatu">
+                  <circle cx="392" cy="380" r="8"/>
+                  <line x1="392" y1="380" x2="420" y2="350"/>
+                  <rect x="420" y="330" width="92" height="36" rx="18"/>
+                  <text x="466" y="353">Vanuatu</text>
+                </g>
+
+                <g class="country-marker nc">
+                  <circle cx="363" cy="470" r="8"/>
+                  <line x1="363" y1="470" x2="390" y2="442"/>
+                  <rect x="390" y="422" width="136" height="36" rx="18"/>
+                  <text x="458" y="445">New Caledonia</text>
+                </g>
+
+                <g class="country-marker fiji">
+                  <circle cx="470" cy="366" r="8"/>
+                  <line x1="470" y1="366" x2="494" y2="338"/>
+                  <rect x="494" y="318" width="60" height="36" rx="18"/>
+                  <text x="524" y="341">Fiji</text>
+                </g>
+
+                <g class="country-marker samoa">
+                  <circle cx="596" cy="338" r="8"/>
+                  <line x1="596" y1="338" x2="625" y2="312"/>
+                  <rect x="625" y="292" width="82" height="36" rx="18"/>
+                  <text x="666" y="315">Samoa</text>
+                </g>
+
+                <g class="country-marker tonga">
+                  <circle cx="532" cy="447" r="8"/>
+                  <line x1="532" y1="447" x2="560" y2="420"/>
+                  <rect x="560" y="400" width="82" height="36" rx="18"/>
+                  <text x="601" y="423">Tonga</text>
+                </g>
+
+                <g class="country-marker fp">
+                  <circle cx="739" cy="385" r="8"/>
+                  <line x1="739" y1="385" x2="770" y2="355"/>
+                  <rect x="770" y="335" width="154" height="36" rx="18"/>
+                  <text x="847" y="358">French Polynesia</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="facts-panel story-card">
+            <span class="section-kicker">Data context</span>
+            <h3>Introducing the data lens</h3>
+            <p>The main analysis uses countries that appear across all five uploaded indicators, keeping the story consistent from climate signal to health vulnerability.</p>
+            <div class="fact-grid">
+              <div><strong id="factCountries">0</strong><span>countries</span></div>
+              <div><strong id="factRecords">0</strong><span>clean records</span></div>
+              <div><strong id="factYears">0</strong><span>year span</span></div>
+              <div><strong>5</strong><span>datasets</span></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="chapter" id="push" aria-labelledby="push-title">
+        <div class="chapter-title">
+          <div class="chapter-title-inner">
+            <span class="eyebrow">Chapter one</span>
+            <h1 id="push-title">The First Push</h1>
+            <p>A warming Pacific begins the chain</p>
+          </div>
+        </div>
+        <div class="two-column story-block story-card soft-panel">
+          <article>
+            <span class="section-kicker">Domino one</span>
+            <h2>A warmer year may look small on a chart, but it can become the first warning signal.</h2>
+            <p>
+              The first domino is often invisible. It is not a collapsed bridge or a damaged hotel. It is a line moving upward: land and sea temperature anomalies.
+              In island environments, small shifts can change the conditions under which people, infrastructure, and economies must survive.
+            </p>
+            <div class="insight-note" id="tempInsight">Loading insight...</div>
+          </article>
+          <div class="vital-card heat-card">
+            <span>Domino 1</span>
+            <strong>Temperature anomaly</strong>
+            <p>Mean surface and sea surface temperature anomalies, measured in °C.</p>
+          </div>
+        </div>
+        <div class="chart-duo">
+          <figure class="viz-card large story-card">
+            <figcaption>Temperature anomalies over time</figcaption>
+            <div class="chart-box"><canvas id="temperatureTrend"></canvas></div>
+          </figure>
+          <figure class="viz-card story-card">
+            <figcaption>Latest climate pressure by country</figcaption>
+            <div class="chart-box"><canvas id="temperatureRank"></canvas></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="shock" aria-labelledby="shock-title">
+        <div class="chapter-title">
+          <div class="chapter-title-inner">
+            <span class="eyebrow">Chapter two</span>
+            <h1 id="shock-title">Disaster Shock</h1>
+            <p>When climate pressure becomes economic loss</p>
+          </div>
+        </div>
+        <div class="two-column story-block story-card pale-panel">
+          <article>
+            <span class="section-kicker">Domino two</span>
+            <h2>Disasters do not end when the storm leaves.</h2>
+            <p>
+              Across Pacific island countries, disasters are not only environmental events. They can become economic shocks that damage roads,
+              ports, airports, schools, clinics, water systems, and livelihoods. For smaller economies, one large event can become a national turning point.
+            </p>
+            <div class="insight-note" id="lossInsight">Loading insight...</div>
+          </article>
+          <div class="impact-bubbles" aria-label="disaster impact bubbles">
+            <div class="bubble big"><span id="lossMaxValue">0</span><small>largest single-year loss</small></div>
+            <div class="bubble small"><span id="lossEventCount">0</span><small>recorded loss events</small></div>
+          </div>
+        </div>
+        <div class="chart-duo">
+          <figure class="viz-card large story-card">
+            <figcaption>Direct disaster economic loss by year</figcaption>
+            <div class="chart-box"><canvas id="lossTrend"></canvas></div>
+          </figure>
+          <figure class="viz-card story-card">
+            <figcaption>Largest recorded loss by country</figcaption>
+            <div class="chart-box"><canvas id="lossRank"></canvas></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="shore" aria-labelledby="shore-title">
+        <div class="chapter-title">
+          <div class="chapter-title-inner">
+            <span class="eyebrow">Chapter three</span>
+            <h1 id="shore-title">The Empty Shore</h1>
+            <p>Tourism depends on confidence</p>
+          </div>
+        </div>
+        <div class="shore-scene story-card">
+          <div class="shore-illustration" aria-hidden="true">
+            <div class="boat"></div>
+            <div class="palm"></div>
+            <div class="empty-sign">Open beach, uncertain arrivals</div>
+          </div>
+          <article>
+            <span class="section-kicker">Domino three</span>
+            <h2>The shore may still be beautiful. Beauty alone does not guarantee visitors.</h2>
+            <p>
+              Tourism is income, employment, local business, transport demand, and international visibility. But it depends on confidence:
+              safe airports, functioning hotels, open roads, stable services, and the belief that a trip will not be disrupted.
+            </p>
+            <div class="insight-note" id="tourismInsight">Loading insight...</div>
+          </article>
+        </div>
+        <div class="chart-duo">
+          <figure class="viz-card large story-card">
+            <figcaption>Tourist arrivals over time</figcaption>
+            <div class="chart-box"><canvas id="tourismTrend"></canvas></div>
+          </figure>
+          <figure class="viz-card story-card">
+            <figcaption>Worst tourism drop by country</figcaption>
+            <div class="chart-box"><canvas id="tourismDrop"></canvas></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="clinic" aria-labelledby="clinic-title">
+        <div class="chapter-title">
+          <div class="chapter-title-inner">
+            <span class="eyebrow">Chapter four</span>
+            <h1 id="clinic-title">The Fragile Clinic</h1>
+            <p>Health vulnerability is the last domino</p>
+          </div>
+        </div>
+        <div class="two-column story-block story-card clinic-panel">
+          <article>
+            <span class="section-kicker">Domino four</span>
+            <h2>The final domino is not disease itself. It is the ability to detect, treat, and prevent disease.</h2>
+            <p>
+              Tuberculosis is influenced by housing, nutrition, poverty, diagnosis, treatment continuity, and healthcare access. In this story,
+              TB incidence is used as a signal of public-health vulnerability: a way to ask whether systems are becoming harder to protect when pressure rises.
+            </p>
+            <div class="insight-note" id="tbInsight">Loading insight...</div>
+          </article>
+          <div class="clinic-symbol" aria-hidden="true">
+            <div class="clinic-building"><span></span></div>
+            <p>Fragile systems miss what strong systems can catch early.</p>
+          </div>
+        </div>
+        <div class="chart-duo">
+          <figure class="viz-card large story-card">
+            <figcaption>Tuberculosis incidence per 100,000 population</figcaption>
+            <div class="chart-box"><canvas id="tbTrend"></canvas></div>
+          </figure>
+          <figure class="viz-card story-card">
+            <figcaption>Tourism flow vs TB incidence</figcaption>
+            <div class="chart-box"><canvas id="healthBubble"></canvas></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="future" aria-labelledby="future-title">
+        <div class="chapter-title">
+          <div class="chapter-title-inner">
+            <span class="eyebrow">Final chapter</span>
+            <h1 id="future-title">Reflecting on Two Futures</h1>
+            <p>The dominoes do not have to fall</p>
+          </div>
+        </div>
+        <div class="future-hero story-card">
+          <div class="future-illustration">
+            <div class="future-left"><span>Reinforced chain</span></div>
+            <div class="future-right"><span>Falling chain</span></div>
+          </div>
+          <article>
+            <span class="section-kicker">Reflection</span>
+            <h2>The difference between these futures is not fate. It is preparation.</h2>
+            <p>
+              The first future strengthens each domino: climate monitoring, resilient infrastructure, diversified economies,
+              disaster-ready tourism, prepared health systems, and early disease detection. The second future lets each shock push the next domino harder.
+            </p>
+          </article>
+        </div>
+        <section class="recommendations">
+          <div class="story-card"><strong>Strengthen the coast</strong><span>Invest in resilient infrastructure and risk-informed land use.</span></div>
+          <div class="story-card"><strong>Protect the economy</strong><span>Diversify income beyond climate-sensitive sectors.</span></div>
+          <div class="story-card"><strong>Prepare tourism</strong><span>Build disaster-ready travel routes, hotels, and communication systems.</span></div>
+          <div class="story-card"><strong>Support clinics</strong><span>Protect care continuity during and after disaster events.</span></div>
+          <div class="story-card"><strong>Detect disease early</strong><span>Prioritize TB screening in vulnerable and displaced communities.</span></div>
+        </section>
+        <div class="chart-duo">
+          <figure class="viz-card large story-card">
+            <figcaption>Composite domino fragility score</figcaption>
+            <div class="chart-box"><canvas id="riskRank"></canvas></div>
+          </figure>
+          <figure class="viz-card story-card">
+            <figcaption>Selected country pressure profile</figcaption>
+            <div class="chart-box"><canvas id="riskRadar"></canvas></div>
+          </figure>
+        </div>
+        <div class="closing-statement story-card">
+          <span class="section-kicker">Closing statement</span>
+          <h2>The Pacific still has a choice.</h2>
+          <p>A falling domino chain can look unstoppable. But in the real world, dominoes can be reinforced, separated, and protected. The future is not decided by the first push. It is decided by how quickly we respond.</p>
+          <strong>The dominoes do not have to fall.</strong>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note story-card">
+      <p>Sources: uploaded SPC climate change indicators, SPC SDG 11 disaster economic loss, and SPC SDG 03 tuberculosis incidence datasets. Built as an exploratory data story, not as an official risk model.</p>
+    </footer>
+  </div>
+</body>
+</html>
